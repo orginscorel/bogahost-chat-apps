@@ -56,9 +56,11 @@ class DestekUygulamasi extends StatelessWidget {
         supportedLocales: const [Locale('tr', 'TR')],
         localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
         scrollBehavior: const _Kaydirma(),
-        builder: (_, child) => vitrinAcik
-            ? RepaintBoundary(key: vitrinAnahtar, child: OlcekSarmal(child: child ?? const SizedBox.shrink()))
-            : OlcekSarmal(child: child ?? const SizedBox.shrink()),
+        builder: (_, child) {
+          final ic = child ?? const SizedBox.shrink();
+          if (vitrinAcik) return RepaintBoundary(key: vitrinAnahtar, child: OlcekSarmal(child: ic));
+          return OlcekSarmal(child: DemoSeridi(acik: demoKipi, child: ic));
+        },
         home: AcilisChat(hazirla: () async => await Uyg.yukle() ? const Kabuk() : Uyg.girisEkrani()),
       ),
     );

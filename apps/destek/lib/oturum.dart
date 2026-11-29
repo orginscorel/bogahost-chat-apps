@@ -15,13 +15,33 @@ class Uyg {
   static const pushYolu = '$apiKok/device';
   static const pushKonu = 'com.bogahost.destek';
 
-  static final BogaApi api = _kur();
+  /// Demo girişinde çalışma anında [VitrinApi] ile değiştirilir (bkz. [demoBaslat]).
+  static BogaApi api = _kur();
 
   static BogaApi _kur() {
     if (vitrinAcik) return VitrinApi(); // mağaza ekran görüntüsü kipi: ağ yok, örnek veri
     final a = BogaApi(uygulama: 'destek', csrfCerezi: 'destek_csrf');
     a.jetonYolu = '$apiKok/login';
     return a;
+  }
+
+  /// Giriş ekranındaki sabit demo kimliği.
+  static DemoGiris get demo => const DemoGiris(kullanici: demoKullanici, parola: demoParola, baslat: demoBaslat);
+
+  /// Demo kipine geç: örnek verili istemci, sunucuya hiç gidilmez.
+  static Future<void> demoBaslat() async {
+    api = VitrinApi();
+    api.oturumDustu = oturumDustu;
+    demoKipi.value = true;
+  }
+
+  /// Demo kipinden çık (çıkış yapıldığında): gerçek istemci yeniden kurulur.
+  static Future<void> demoBitir() async {
+    if (!demoKipi.value) return;
+    demoKipi.value = false;
+    api = _kur();
+    await api.baslat();
+    api.oturumDustu = oturumDustu;
   }
 
   /// Oturumdaki temsilci (GET me → user).
@@ -60,6 +80,7 @@ class Uyg {
     girisYolu: '$apiKok/login',
     isaret: AcilisIsaret.destek,
     adresIpucu: 'kullanici.adi',
+    demo: demo,
     girisYapildi: (c) async {
       final nav = Navigator.of(c);
       await yukle();
@@ -76,6 +97,7 @@ class Uyg {
     await api.jetonKaydet(null);
     ben.value = null;
     await Push.rozet(0);
+    await demoBitir();
     kokGezgin.currentState?.pushAndRemoveUntil(HizliRota(builder: (_) => girisEkrani()), (_) => false);
   }
 

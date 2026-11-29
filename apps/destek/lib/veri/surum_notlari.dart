@@ -2,6 +2,14 @@
 /// "Native" rozetiyle gösterilir. En yeni en üstte.
 const uygulamaNotlari = <Map<String, dynamic>>[
   {
+    'version': '1.2.28',
+    'date': '2026-11-29',
+    'title': 'Demo hesabı',
+    'items': [
+      {'type': 'new', 'text': 'Giriş ekranında "Demo hesabıyla incele": uygulama örnek verilerle, sunucuya bağlanmadan gezilebilir (mağaza incelemesi ve tanıtım için). Demo açıkken sağ üstte DEMO şeridi görünür; çıkış yapınca kapanır.'},
+    ],
+  },
+  {
     'version': '1.2.27',
     'date': '2026-11-28',
     'title': 'Yazarken odak düşmesi ve gecikmeler',
