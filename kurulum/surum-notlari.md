@@ -1,3 +1,8 @@
+## 1.2.29 (30 Kas 2026)
+- Düzeltme (App Store 2.1.0 reddi): demo kipinde `VitrinApi` yalnız liste/yoklama uçlarını tanıyor, diğer her istek `{ok:true}` dönüyordu → "yanıtla" isteği mesajsız döndüğünden gönderilen yanıt boş baloncuk oluyordu; Genel Bakış, ziyaretçi detayı, sohbet sağ paneli, Butoi önerisi, hazır yanıtlar, personel/rol/bölüm, mesai, widget, bildirim, cihaz ekranları boş geliyordu.
+- `VitrinApi` artık durumlu: gönderilen mesaj/fısıltı/dosya `_mesajDurum`'a eklenir ve yoklamada döner; kapat/yeniden aç sohbet durumunu değiştirir; `chats/{id}/visitor`, `visitors/{id}`, `dashboard`, `agents`, `roles`, `departments`, `canned`, `schedule`, `widget`, `alerts`, `availability`, `devices`, `ai`, `ai/suggest`, `hizmetler/liste` için örnek veri. Test: `test/vitrin_test.dart`.
+- 1.2.28'deki demo girişinde reddedilme olasılığı en yüksek sebep buydu; sunucu günlüklerinde Apple inceleme ağından (17.x) uygulama API isteği yok, inceleme demo kipinde yapılmış.
+
 ## 1.2.27 (28 Kas 2026)
 - Düzeltme: `gorusme.dart` gövde sütununda "Yazıyor" şeridi, talep şeridi, hazır yanıt kutusu ve yazım kutusu anahtarsız `Container`'lardı; biri belirince Flutter eski yazım kutusu elemanını şeride eşleyip `TextField`'ı yeniden kuruyordu (FocusNode ayrılınca odak düşer). Tüm bölmeler `ValueKey` ile sabitlendi (`talep`, `yaziyor`, `oneri`, `yukleme`, `yazim`; kutu içinde `ai`, `kip`, `giris`).
 - Düzeltme: `BogaApi` artık `Http2Adapter` değil `IOHttpClientAdapter` (HttpClient idleTimeout 30 sn < nginx keepalive_timeout 65, maxConnectionsPerHost 6). nginx `keepalive_requests` (1000) dolunca h2 bağlantısı GOAWAY alıyor; sık yoklamada ~8 dk'da bir istekler askıda kalıyordu. `receiveTimeout` 60→30 sn. `dio_http2_adapter` bağımlılığı kaldırıldı.

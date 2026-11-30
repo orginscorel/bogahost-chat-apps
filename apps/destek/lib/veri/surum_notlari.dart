@@ -2,6 +2,15 @@
 /// "Native" rozetiyle gösterilir. En yeni en üstte.
 const uygulamaNotlari = <Map<String, dynamic>>[
   {
+    'version': '1.2.29',
+    'date': '2026-11-30',
+    'title': 'Demo kipi tam çalışır',
+    'items': [
+      {'type': 'fix', 'text': 'Demo hesabında gönderilen yanıt boş baloncuk olarak düşüyordu; artık mesaj metniyle görünür ve görüşmede kalır.'},
+      {'type': 'fix', 'text': 'Demo kipinde Genel Bakış, ziyaretçi detayı, sohbet sağ paneli, Butoi yanıt önerisi, hazır yanıtlar, personel, roller, bölümler, mesai, widget, bildirim ve cihaz ekranları örnek veriyle dolu gelir; kapatma, yeniden açma ve diğer işlemler yanıt verir.'},
+    ],
+  },
+  {
     'version': '1.2.28',
     'date': '2026-11-29',
     'title': 'Demo hesabı',
