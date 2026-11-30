@@ -148,8 +148,18 @@ class VitrinApi extends BogaApi {
 
   Future<dynamic> _yanit(String yol, Map<String, dynamic> q, [Object? govde]) async {
     await Future<void>.delayed(const Duration(milliseconds: 60));
-    final y = yol.replaceFirst(RegExp(r'^/api/app/v1/'), '');
+    final ham = yol.replaceFirst(RegExp(r'^/api/app/v1/'), '');
     final g = _govde(govde);
+    // Panel uçları `panel/` önekiyle gelir (lib/veri/panel.dart); Depo uçlarıyla çakışanlar önce ayrılır, kalanı öneksiz eşlenir.
+    if (ham == 'panel/stats') return _raporlar;
+    if (ham == 'panel/reports/detail') return _raporDetay;
+    if (ham == 'panel/ai')
+      return {
+        'ok': true,
+        'config': {..._aiAyar, 'name': 'Butoi'},
+      };
+    if (ham == 'panel/ai/train') return {'messages': _egitim};
+    final y = ham.replaceFirst(RegExp(r'^panel/'), '');
     if (y == 'me') {
       return {
         'user': _ben,
@@ -289,14 +299,7 @@ class VitrinApi extends BogaApi {
       if (islem == 'screen') return {'ok': true, 'active': false, 'html': '', 'url': '', 'need_consent': true};
       return {'ok': true};
     }
-    if (y == 'panel/ai') {
-      return {
-        'config': {'name': 'Butoi'},
-      };
-    }
-    if (y == 'panel/ai/train' || y == 'ai/train') return {'messages': _egitim};
-    if (y == 'panel/stats') return _raporlar;
-    if (y == 'panel/reports/detail') return _raporDetay;
+    if (y == 'ai/train') return {'messages': _egitim};
     return {'ok': true};
   }
 }

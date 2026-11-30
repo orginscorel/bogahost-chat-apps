@@ -1,3 +1,8 @@
+## 1.2.30 (30 Kas 2026)
+- Düzeltme: `VitrinApi` Panel uçlarını (`/api/app/v1/panel/…`, lib/veri/panel.dart `_p`) tanımıyordu → demo kipinde Genel Bakış, `chats/{id}/visitor`, `visitors/{id}` ve tüm ayar ekranları boş geliyordu. Artık `panel/` öneki soyulur; `panel/stats`, `panel/reports/detail`, `panel/ai`, `panel/ai/train` Depo uçlarıyla çakıştığı için önce ayrılır.
+- Test: `test/demo_duman_test.dart` — demo kipinde 21 bölüm × (geniş, telefon) + görüşmede yanıt gönderme + sohbet sağ paneli + ziyaretçi detayı; istisna, ErrorWidget ve hata metni aranır. Taşmalar (test yazı tipi Ahem gerçek yazıdan geniş) yalnız uyarı olarak basılır.
+- CI run 42 (1.2.29) iOS/macOS işleri runner almadan 15 dk sonra iptal oldu (windows/android tamam); 1.2.30 yeni run.
+
 ## 1.2.29 (30 Kas 2026)
 - Düzeltme (App Store 2.1.0 reddi): demo kipinde `VitrinApi` yalnız liste/yoklama uçlarını tanıyor, diğer her istek `{ok:true}` dönüyordu → "yanıtla" isteği mesajsız döndüğünden gönderilen yanıt boş baloncuk oluyordu; Genel Bakış, ziyaretçi detayı, sohbet sağ paneli, Butoi önerisi, hazır yanıtlar, personel/rol/bölüm, mesai, widget, bildirim, cihaz ekranları boş geliyordu.
 - `VitrinApi` artık durumlu: gönderilen mesaj/fısıltı/dosya `_mesajDurum`'a eklenir ve yoklamada döner; kapat/yeniden aç sohbet durumunu değiştirir; `chats/{id}/visitor`, `visitors/{id}`, `dashboard`, `agents`, `roles`, `departments`, `canned`, `schedule`, `widget`, `alerts`, `availability`, `devices`, `ai`, `ai/suggest`, `hizmetler/liste` için örnek veri. Test: `test/vitrin_test.dart`.

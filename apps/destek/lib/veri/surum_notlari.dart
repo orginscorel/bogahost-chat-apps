@@ -2,6 +2,15 @@
 /// "Native" rozetiyle gösterilir. En yeni en üstte.
 const uygulamaNotlari = <Map<String, dynamic>>[
   {
+    'version': '1.2.30',
+    'date': '2026-11-30',
+    'title': 'Demo kipi: tüm ekranlar',
+    'items': [
+      {'type': 'fix', 'text': 'Demo kipinde Genel Bakış, sohbet sağ paneli, ziyaretçi detayı ve ayar ekranları boş geliyordu (panel uçları eşlenmiyordu); artık örnek veriyle dolu.'},
+      {'type': 'new', 'text': 'Demo kipi için otomatik duman testi: her bölüm telefon ve geniş ekranda açılır, yanıt gönderme ve ziyaretçi panelleri doğrulanır.'},
+    ],
+  },
+  {
     'version': '1.2.29',
     'date': '2026-11-30',
     'title': 'Demo kipi tam çalışır',
