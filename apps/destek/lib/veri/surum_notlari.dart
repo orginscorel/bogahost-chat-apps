@@ -2,12 +2,33 @@
 /// "Native" rozetiyle gösterilir. En yeni en üstte.
 const uygulamaNotlari = <Map<String, dynamic>>[
   {
+    'version': '1.2.31',
+    'date': '2026-12-25',
+    'title': 'Telefonda ziyaretçi bilgisi',
+    'items': [
+      {
+        'type': 'fix',
+        'text':
+            'Telefonda ve dar pencerede görüşme içindeki ziyaretçi bilgisi (i) ekranı açılmıyordu; artık sağdan kayan panelde açılır, kapatma düğmesi çalışır.',
+      },
+      {'type': 'fix', 'text': 'Bildirimden ya da bağlantıdan açılan görüşmede başlıkta "Sohbet #numara" yazıyordu; artık ziyaretçi adı görünür.'},
+      {'type': 'fix', 'text': 'Cihazlar ekranında boş alanlar "· /" gibi yetim ayraçlarla görünüyordu; boş bilgiler atlanır.'},
+      {'type': 'fix', 'text': 'Asistan şeridindeki "Devral" düğmesi uygulama yazı tipiyle gösterilir.'},
+    ],
+  },
+  {
     'version': '1.2.30',
     'date': '2026-11-30',
     'title': 'Demo kipi: tüm ekranlar',
     'items': [
-      {'type': 'fix', 'text': 'Demo kipinde Genel Bakış, sohbet sağ paneli, ziyaretçi detayı ve ayar ekranları boş geliyordu (panel uçları eşlenmiyordu); artık örnek veriyle dolu.'},
-      {'type': 'new', 'text': 'Demo kipi için otomatik duman testi: her bölüm telefon ve geniş ekranda açılır, yanıt gönderme ve ziyaretçi panelleri doğrulanır.'},
+      {
+        'type': 'fix',
+        'text': 'Demo kipinde Genel Bakış, sohbet sağ paneli, ziyaretçi detayı ve ayar ekranları boş geliyordu (panel uçları eşlenmiyordu); artık örnek veriyle dolu.',
+      },
+      {
+        'type': 'new',
+        'text': 'Demo kipi için otomatik duman testi: her bölüm telefon ve geniş ekranda açılır, yanıt gönderme ve ziyaretçi panelleri doğrulanır.',
+      },
     ],
   },
   {
@@ -16,7 +37,10 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'title': 'Demo kipi tam çalışır',
     'items': [
       {'type': 'fix', 'text': 'Demo hesabında gönderilen yanıt boş baloncuk olarak düşüyordu; artık mesaj metniyle görünür ve görüşmede kalır.'},
-      {'type': 'fix', 'text': 'Demo kipinde Genel Bakış, ziyaretçi detayı, sohbet sağ paneli, Butoi yanıt önerisi, hazır yanıtlar, personel, roller, bölümler, mesai, widget, bildirim ve cihaz ekranları örnek veriyle dolu gelir; kapatma, yeniden açma ve diğer işlemler yanıt verir.'},
+      {
+        'type': 'fix',
+        'text': 'Demo kipinde Genel Bakış, ziyaretçi detayı, sohbet sağ paneli, Butoi yanıt önerisi, hazır yanıtlar, personel, roller, bölümler, mesai, widget, bildirim ve cihaz ekranları örnek veriyle dolu gelir; kapatma, yeniden açma ve diğer işlemler yanıt verir.',
+      },
     ],
   },
   {
@@ -24,7 +48,10 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'date': '2026-11-29',
     'title': 'Demo hesabı',
     'items': [
-      {'type': 'new', 'text': 'Giriş ekranında "Demo hesabıyla incele": uygulama örnek verilerle, sunucuya bağlanmadan gezilebilir (mağaza incelemesi ve tanıtım için). Demo açıkken sağ üstte DEMO şeridi görünür; çıkış yapınca kapanır.'},
+      {
+        'type': 'new',
+        'text': 'Giriş ekranında "Demo hesabıyla incele": uygulama örnek verilerle, sunucuya bağlanmadan gezilebilir (mağaza incelemesi ve tanıtım için). Demo açıkken sağ üstte DEMO şeridi görünür; çıkış yapınca kapanır.',
+      },
     ],
   },
   {
@@ -32,9 +59,18 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'date': '2026-11-28',
     'title': 'Yazarken odak düşmesi ve gecikmeler',
     'items': [
-      {'type': 'fix', 'text': 'Görüşmede yanıt yazarken ziyaretçi yazmaya başlayınca, talep şeridi çıkınca ya da "/" ile hazır yanıt listesi açılınca yazım kutusu yeniden kuruluyor, odak ve klavye düşüyordu; kutu artık sabit kalır.'},
-      {'type': 'fix', 'text': 'Ağ katmanı HTTP/1.1 keep-alive\'a alındı: sunucu bağlantıyı kapattığında istekler zaman aşımına kadar askıda kalıyor; gönderme, sessize alma, yenileme ve yoklama ara ara saniyelerce gecikiyordu.'},
-      {'type': 'fix', 'text': 'Gönder\'e basınca metin hemen kutudan çıkar, yanıt beklenirken yazmaya devam edilebilir; gönderilemezse metin geri konur. Sohbet sessize alma simgesi anında döner.'},
+      {
+        'type': 'fix',
+        'text': 'Görüşmede yanıt yazarken ziyaretçi yazmaya başlayınca, talep şeridi çıkınca ya da "/" ile hazır yanıt listesi açılınca yazım kutusu yeniden kuruluyor, odak ve klavye düşüyordu; kutu artık sabit kalır.',
+      },
+      {
+        'type': 'fix',
+        'text': 'Ağ katmanı HTTP/1.1 keep-alive\'a alındı: sunucu bağlantıyı kapattığında istekler zaman aşımına kadar askıda kalıyor; gönderme, sessize alma, yenileme ve yoklama ara ara saniyelerce gecikiyordu.',
+      },
+      {
+        'type': 'fix',
+        'text': 'Gönder\'e basınca metin hemen kutudan çıkar, yanıt beklenirken yazmaya devam edilebilir; gönderilemezse metin geri konur. Sohbet sessize alma simgesi anında döner.',
+      },
     ],
   },
   {
@@ -43,7 +79,10 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'title': 'Telefonda ayarlar düzeni',
     'items': [
       {'type': 'fix', 'text': 'Ayarlar: Tema ve Görünüm boyutu seçicileri telefonda başlığın altına iniyor; yazılar artık sıkışıp alt alta kırılmıyor.'},
-      {'type': 'fix', 'text': 'Widget ayarları (Konum, Başlık stili, Köşeler), Yasaklar süzgeci ve Bildirim ayarlarındaki APNs satırı dar ekranda alt alta yerleşiyor.'},
+      {
+        'type': 'fix',
+        'text': 'Widget ayarları (Konum, Başlık stili, Köşeler), Yasaklar süzgeci ve Bildirim ayarlarındaki APNs satırı dar ekranda alt alta yerleşiyor.',
+      },
       {'type': 'fix', 'text': 'Geniş düzende daraltılmış yan menü satırları 1 piksel taşıyordu (kenar çizgisi hesaba katılmamıştı); düzeltildi.'},
     ],
   },
@@ -52,8 +91,14 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'date': '2026-11-27',
     'title': 'Sohbet başına sessize alma',
     'items': [
-      {'type': 'new', 'text': 'Sohbet listesinde her satırın sağında zil-kapalı simgesi: o sohbetin bekleyen alarmı ve mesaj sesi yalnız sizde susar (kişiye özel, ekibi etkilemez). Bir personel katılınca sohbet kendiliğinden sessizden çıkar.'},
-      {'type': 'new', 'text': 'Güvenlik: yüklenen dosyalar yeni virüs imzalarıyla saatlik yeniden taranır; tehdit bulunan ek karantinaya alınır, görüşmede uyarıyla gösterilir ve indirilemez (sunucu).'},
+      {
+        'type': 'new',
+        'text': 'Sohbet listesinde her satırın sağında zil-kapalı simgesi: o sohbetin bekleyen alarmı ve mesaj sesi yalnız sizde susar (kişiye özel, ekibi etkilemez). Bir personel katılınca sohbet kendiliğinden sessizden çıkar.',
+      },
+      {
+        'type': 'new',
+        'text': 'Güvenlik: yüklenen dosyalar yeni virüs imzalarıyla saatlik yeniden taranır; tehdit bulunan ek karantinaya alınır, görüşmede uyarıyla gösterilir ve indirilemez (sunucu).',
+      },
     ],
   },
   {
@@ -61,8 +106,14 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'date': '2026-11-27',
     'title': 'Tek dokunuşla sessize al',
     'items': [
-      {'type': 'new', 'text': 'Üst çubuğa hoparlör düğmesi eklendi: yeni sohbet ve mesaj sesini tek dokunuşla sessize alır, tekrar dokununca açılır. Tercih bu cihaza özeldir; Ayarlar\'daki "Uygulama açıkken ses" ile aynıdır.'},
-      {'type': 'fix', 'text': 'Web panelinde üst çubuktaki ses düğmesi geri getirildi; bekleyen sohbet alarmı sessize alınabilir, ses açılınca bekleyen varsa alarm hemen yeniden çalar (sunucu).'},
+      {
+        'type': 'new',
+        'text': 'Üst çubuğa hoparlör düğmesi eklendi: yeni sohbet ve mesaj sesini tek dokunuşla sessize alır, tekrar dokununca açılır. Tercih bu cihaza özeldir; Ayarlar\'daki "Uygulama açıkken ses" ile aynıdır.',
+      },
+      {
+        'type': 'fix',
+        'text': 'Web panelinde üst çubuktaki ses düğmesi geri getirildi; bekleyen sohbet alarmı sessize alınabilir, ses açılınca bekleyen varsa alarm hemen yeniden çalar (sunucu).',
+      },
     ],
   },
   {
@@ -70,7 +121,10 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'date': '2026-11-26',
     'title': 'Destek talebi sayfası kayar',
     'items': [
-      {'type': 'fix', 'text': 'Destek talebi karşılama sayfası aşağı kaydırılamıyordu; departman şablonları, Kaydet ve gönderilenler bölümlerine ulaşılamıyordu. Düzeltildi.'},
+      {
+        'type': 'fix',
+        'text': 'Destek talebi karşılama sayfası aşağı kaydırılamıyordu; departman şablonları, Kaydet ve gönderilenler bölümlerine ulaşılamıyordu. Düzeltildi.',
+      },
     ],
   },
   {
@@ -78,7 +132,10 @@ const uygulamaNotlari = <Map<String, dynamic>>[
     'date': '2026-11-26',
     'title': 'Destek talebi karşılama ayrı sayfada',
     'items': [
-      {'type': 'new', 'text': 'Ayarlar menüsüne "Destek talebi karşılama" sayfası eklendi; Butoi\'nin talep karşılama ayarları artık Yapay Zeka sekmeleri içinde değil, kendi sayfasında.'},
+      {
+        'type': 'new',
+        'text': 'Ayarlar menüsüne "Destek talebi karşılama" sayfası eklendi; Butoi\'nin talep karşılama ayarları artık Yapay Zeka sekmeleri içinde değil, kendi sayfasında.',
+      },
       {'type': 'fix', 'text': 'Yapay Zeka ekranındaki sekme çipleri yan yana sığmayınca alt satıra sarar (masaüstünde kaydırma gerekmez).'},
     ],
   },

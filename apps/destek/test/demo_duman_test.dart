@@ -104,4 +104,28 @@ void main() {
     expect(find.textContaining('Ayşe Demir'), findsWidgets);
     await t.pumpWidget(const SizedBox());
   });
+
+  for (final (ad, boyut) in [('telefon', Size(390, 844)), ('tablet dikey', Size(700, 1000))]) {
+    testWidgets('görüşme bilgi ekranı açılır ($ad)', (t) async {
+      await ac(t, const GorusmeEkrani(sohbetId: 1), boyut: boyut);
+      kontrol(t, 'görüşme $ad');
+      await t.tap(find.byTooltip('Ziyaretçi bilgisi').first);
+      await bekle(t);
+      kontrol(t, 'bilgi $ad');
+      expect(find.byType(SohbetZiyaretciPaneli), findsOneWidget, reason: 'bilgi paneli açılmadı');
+      expect(find.textContaining('Ayşe Demir'), findsWidgets);
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('görüşme bildirimden açılınca başlıkta ziyaretçi adı ve eylem menüsü', (t) async {
+    await ac(t, const GorusmeEkrani(sohbetId: 1), boyut: const Size(390, 844));
+    expect(find.text('Sohbet #1'), findsNothing, reason: 'başlıkta ad yerine numara');
+    expect(find.text('Ayşe Demir'), findsWidgets);
+    await t.tap(find.byTooltip('Eylemler'));
+    await bekle(t);
+    kontrol(t, 'eylemler');
+    expect(find.textContaining('kapat'), findsWidgets, reason: 'eylem menüsü açılmadı');
+    await t.pumpWidget(const SizedBox());
+  });
 }

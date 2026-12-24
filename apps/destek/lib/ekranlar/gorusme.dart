@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:boga_ortak/boga_ortak.dart';
 import 'package:desktop_drop/desktop_drop.dart';
@@ -60,6 +61,7 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
   DateTime _sonYaziyor = DateTime(2000);
   List<HazirYanit> _oneriler = [];
   bool _bilgiAcik = false;
+  final _iskele = GlobalKey<ScaffoldState>();
   double? _yuklemeOrani;
   bool _aiBekliyor = false;
 
@@ -70,7 +72,20 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
   int get _sonId => _mesajlar.isEmpty ? 0 : _mesajlar.last.id;
   bool get _kapali => (_son?.durum ?? widget.ilk?.durum) == 'closed';
   bool get _yanitYetkisi => Uyg.yetki('chats.reply');
-  String get _ad => widget.ilk?.ziyaretci ?? 'Sohbet #$_id';
+
+  /// Ziyaretçi adı: listeden gelen önizleme, yoksa (bildirimden / bağlantıdan açıldığında) sohbet detayındaki ad.
+  String get _ad {
+    final v = _detay?['visitor'];
+    final d = v is Map ? '${v['name'] ?? ''}'.trim() : '';
+    return widget.ilk?.ziyaretci ?? (d.isNotEmpty ? d : 'Sohbet #$_id');
+  }
+
+  String? get _eposta {
+    final v = _detay?['visitor'];
+    final d = v is Map ? '${v['email'] ?? ''}'.trim() : '';
+    return widget.ilk?.eposta ?? (d.isNotEmpty ? d : null);
+  }
+
   bool get _aramaOlur => _yanitYetkisi && !_kapali && Uyg.yetki('chats.call');
   bool get _ziyaretciCevrimici => _son?.cevrimici ?? widget.ilk?.cevrimici ?? false;
   bool get _favori => _detay == null ? widget.ilk?.favori == true : _detay!['favorite'] == true;
@@ -343,12 +358,12 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              devredildi ? 'Asistan devredildi · ${_devralan ?? 'temsilci'} yanıtlıyor' : '🤖 Asistan yanıtlıyor',
+              devredildi ? 'Asistan devredildi · ${_devralan ?? 'temsilci'} yanıtlıyor' : 'Asistan (Butoi) yanıtlıyor',
               style: TextStyle(color: renk, fontSize: 12, fontWeight: FontWeight.w500),
             ),
           ),
           TextButton(
-            style: TextButton.styleFrom(visualDensity: VisualDensity.compact, textStyle: const TextStyle(fontSize: 12.5)),
+            style: TextButton.styleFrom(visualDensity: VisualDensity.compact, textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 12.5)),
             onPressed: () => _aiDevir(devredildi),
             child: Text(devredildi ? 'Bota geri ver' : 'Devral'),
           ),
@@ -762,7 +777,7 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
   @override
   Widget build(BuildContext context) {
     final r = context.r;
-    final ad = widget.ilk?.ziyaretci ?? 'Sohbet #$_id';
+    final ad = _ad;
     final durum = _son?.durum ?? widget.ilk?.durum ?? '';
     final cevrimici = _son?.cevrimici ?? widget.ilk?.cevrimici ?? false;
     final yaziyor = _son?.yaziyor;
@@ -811,8 +826,7 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
             ),
           ),
         if (_oneriler.isNotEmpty) KeyedSubtree(key: const ValueKey('oneri'), child: _oneriKutusu(r)),
-        if (_yuklemeOrani != null)
-          LinearProgressIndicator(key: const ValueKey('yukleme'), value: _yuklemeOrani == 0 ? null : _yuklemeOrani, minHeight: 3),
+        if (_yuklemeOrani != null) LinearProgressIndicator(key: const ValueKey('yukleme'), value: _yuklemeOrani == 0 ? null : _yuklemeOrani, minHeight: 3),
         KeyedSubtree(key: const ValueKey('yazim'), child: _yazimKutusu(r, durum)),
       ],
     );
@@ -863,6 +877,7 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
             ),
           );
     final ekran = Scaffold(
+      key: _iskele,
       appBar: AppBar(
         automaticallyImplyLeading: !widget.gomulu,
         titleSpacing: widget.gomulu ? 16 : 0,
@@ -873,7 +888,7 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
             children: [
               Stack(
                 children: [
-                  Avatar(ad, boyut: 36, tohum: widget.ilk?.eposta ?? ad),
+                  Avatar(ad, boyut: 36, tohum: _eposta ?? ad),
                   Positioned(right: 0, bottom: 0, child: Nokta(cevrimici ? Marka.zumrut : const Color(0xFF94A3B8), boyut: 11, halka: r.kart)),
                 ],
               ),
@@ -1064,12 +1079,19 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
               ],
             )
           : govde,
-      endDrawer: genis ? null : Drawer(width: 360, child: _bilgiPaneli(r)),
+      endDrawer: genis
+          ? null
+          : Drawer(
+              width: math.min(400, MediaQuery.sizeOf(context).width * .92),
+              child: SafeArea(child: _bilgiPaneli(r)),
+            ),
     );
     if (!genis && _bilgiAcik) {
+      // Dar ekranda bilgi paneli sağ çekmecede açılır. Scaffold.of(context) bu State'in ÜSTÜNDEKİ iskeleti
+      // (ya da hiçbirini) bulduğu için çekmece hiç açılmıyordu; kendi iskeletimizin anahtarı kullanılır.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _bilgiAcik = false;
-        if (mounted) Scaffold.of(context).openEndDrawer();
+        if (mounted) _iskele.currentState?.openEndDrawer();
       });
     }
     return ekran;
@@ -1617,7 +1639,7 @@ class _GorusmeEkraniState extends State<GorusmeEkrani> with WidgetsBindingObserv
       if (context.genis) {
         setState(() => _bilgiAcik = false);
       } else {
-        Navigator.pop(context);
+        _iskele.currentState?.closeEndDrawer();
       }
     },
   );

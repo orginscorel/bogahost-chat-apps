@@ -1,3 +1,9 @@
+## 1.2.31 (25 Ara 2026)
+- Düzeltme: görüşmede ziyaretçi bilgisi telefonda/dar pencerede açılmıyordu. `gorusme.dart` dar ekranda `Scaffold.of(context).openEndDrawer()` çağırıyordu; `context` GorusmeEkrani State'inin kendi bağlamı olduğundan kendi iskeletini değil üstündekini (gömülü değilken hiçbirini) buluyordu → istisna, çekmece açılmıyor. Artık `GlobalKey<ScaffoldState> _iskele`; kapatma da `closeEndDrawer()`. Çekmece genişliği ekranın %92'si (en çok 400), SafeArea içinde.
+- Düzeltme: `_ad` sohbet detayındaki `visitor.name`'i de kullanır (bildirimden açılınca `ilk` yok → "Sohbet #id" yazıyordu); avatar tohumu `visitor.email`.
+- Düzeltme: cihazlar.dart `_birles` / `_on` ile boş alanlar atlanır.
+- Test: demo_duman_test.dart — telefon ve tablet dikeyde bilgi paneli açılır, bildirimden açılan görüşmede ad + eylem menüsü.
+
 ## 1.2.30 (30 Kas 2026)
 - Düzeltme: `VitrinApi` Panel uçlarını (`/api/app/v1/panel/…`, lib/veri/panel.dart `_p`) tanımıyordu → demo kipinde Genel Bakış, `chats/{id}/visitor`, `visitors/{id}` ve tüm ayar ekranları boş geliyordu. Artık `panel/` öneki soyulur; `panel/stats`, `panel/reports/detail`, `panel/ai`, `panel/ai/train` Depo uçlarıyla çakıştığı için önce ayrılır.
 - Test: `test/demo_duman_test.dart` — demo kipinde 21 bölüm × (geniş, telefon) + görüşmede yanıt gönderme + sohbet sağ paneli + ziyaretçi detayı; istisna, ErrorWidget ve hata metni aranır. Taşmalar (test yazı tipi Ahem gerçek yazıdan geniş) yalnız uyarı olarak basılır.

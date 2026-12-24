@@ -96,8 +96,8 @@ class CihazlarEkrani extends StatelessWidget {
                     : metin(x['platform']) == 'windows'
                     ? Simgeler.computer
                     : Simgeler.laptop,
-                baslik: '${metin(x['user'])} · ${metin(x['device'], metin(x['platform']))}',
-                alt: 'v${metin(x['app_version'])} · ${metin(x['ip'])} · son ${metin(x['last'])} · bitiş ${metin(x['expires'])}',
+                baslik: _birles([metin(x['user']), metin(x['device'], metin(x['platform']))], bos: 'Uygulama oturumu'),
+                alt: _birles([_on('v', x['app_version']), metin(x['ip']), _on('son ', x['last']), _on('bitiş ', x['expires'])]),
                 suan: mantik(x['current']),
                 sil: () => silIste('app', x['id'], 'Uygulama oturumu'),
               ),
@@ -107,16 +107,23 @@ class CihazlarEkrani extends StatelessWidget {
             for (final x in uygCihaz)
               satir(
                 ikon: Simgeler.bellRinging,
-                baslik: '${metin(x['user'])} · ${metin(x['device'])}',
-                alt:
-                    '${metin(x['platform'])}${mantik(x['sandbox']) ? ' (sandbox)' : ''} · v${metin(x['app_version'])} · ${metin(x['at'])} · son ${metin(x['last'])}',
+                baslik: _birles([metin(x['user']), metin(x['device'])], bos: 'Uygulama cihazı'),
+                alt: _birles([
+                  '${metin(x['platform'])}${mantik(x['sandbox']) ? ' (sandbox)' : ''}',
+                  _on('v', x['app_version']),
+                  metin(x['at']),
+                  _on('son ', x['last']),
+                ]),
               ),
             Baslik('Web oturumları (${oturumlar.length})'),
             for (final x in oturumlar)
               satir(
                 ikon: metin(x['device']) == 'mobile' ? Simgeler.deviceMobile : Simgeler.browser,
-                baslik: '${metin(x['user'])} · ${metin(x['browser'])} / ${metin(x['os'])}',
-                alt: '${metin(x['ip'])} · ${tamsayi(x['count'])} oturum · son ${metin(x['last'])}',
+                baslik: _birles([
+                  metin(x['user']),
+                  _birles([metin(x['browser']), metin(x['os'])], ayrac: ' / '),
+                ], bos: 'Web oturumu'),
+                alt: _birles([metin(x['ip']), '${tamsayi(x['count'])} oturum', _on('son ', x['last'])]),
                 suan: mantik(x['current']),
                 sil: () => silIste('session', x['id'], 'Web oturumu'),
               ),
@@ -124,8 +131,11 @@ class CihazlarEkrani extends StatelessWidget {
             for (final x in webCihaz)
               satir(
                 ikon: Simgeler.notifications,
-                baslik: '${metin(x['user'])} · ${metin(x['browser'])} / ${metin(x['os'])}',
-                alt: '${metin(x['device'])} · ${metin(x['at'])} · son ${metin(x['last'])}',
+                baslik: _birles([
+                  metin(x['user']),
+                  _birles([metin(x['browser']), metin(x['os'])], ayrac: ' / '),
+                ], bos: 'Tarayıcı'),
+                alt: _birles([metin(x['device']), metin(x['at']), _on('son ', x['last'])]),
                 sil: () => silIste('push', x['id'], 'Bildirim kaydı'),
                 silIpucu: 'Kaydı sil',
               ),
@@ -134,4 +144,15 @@ class CihazlarEkrani extends StatelessWidget {
       },
     );
   }
+}
+
+/// Boş alanları atlayarak birleştirir ("· /" gibi yetim ayraçlar görünmesin).
+String _birles(List<String> p, {String ayrac = ' · ', String bos = ''}) {
+  final d = p.map((e) => e.trim()).where((e) => e.isNotEmpty && e != '-').toList();
+  return d.isEmpty ? bos : d.join(ayrac);
+}
+
+String _on(String on, Object? v) {
+  final m = metin(v).trim();
+  return m.isEmpty ? '' : '$on$m';
 }
